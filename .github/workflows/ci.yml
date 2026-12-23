@@ -1,7 +1,9 @@
 name: Quality gate
 
 on:
+  # Only master: a pull request's own run already covers its branch.
   push:
+    branches: [master]
   pull_request:
 
 permissions:
@@ -52,8 +54,7 @@ jobs:
         run: npm audit --omit=dev
 
       # The whole tree, dev tooling included: high and critical advisories fail
-      # the gate. A moderate one in dev-only tooling (2026-11: minimatch
-      # GHSA-g3hv-75wg-m249 under eslint, no compatible fix yet) is reported but
-      # does not block; tighten back to plain `npm audit` once eslint moves on.
+      # the gate, unless osv-scanner.toml accepts one until a date that has not
+      # passed. Moderate and low ones are reported but do not block.
       - name: Audit all dependencies
-        run: npm audit --audit-level=high
+        run: node scripts/audit-all.mjs

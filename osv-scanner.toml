@@ -1,0 +1,53 @@
+# Findings accepted on purpose (owner, 2026-12-23, for 30 days). Each entry
+# expires, so the scan fails again if the cause is still there after that date.
+#
+# css-what and domutils come only from the build tool: @crxjs/vite-plugin uses
+# node-html-parser 7, which uses css-select 5. The newest plugin (3.0.0) still
+# asks for node-html-parser 7. They parse our own HTML while building and are
+# not in the extension people install.
+# Remove these once the plugin takes node-html-parser 9 or newer.
+
+[[IgnoredVulns]]
+id = "GHSA-42h4-gpjh-8xhf"
+ignoreUntil = 2027-01-22T00:00:00Z
+reason = "domutils, build tool only: wide documents make removeSubsets() slow. Waiting on @crxjs/vite-plugin."
+
+[[IgnoredVulns]]
+id = "GHSA-67qx-9g9r-35qr"
+ignoreUntil = 2027-01-22T00:00:00Z
+reason = "domutils, build tool only: nested feed items multiply in getFeed(). Waiting on @crxjs/vite-plugin."
+
+[[IgnoredVulns]]
+id = "GHSA-5pwf-qwq7-cwxj"
+ignoreUntil = 2027-01-22T00:00:00Z
+reason = "domutils, build tool only: deep documents overflow findOne(). Waiting on @crxjs/vite-plugin."
+
+[[IgnoredVulns]]
+id = "GHSA-f3vc-4w2g-4762"
+ignoreUntil = 2027-01-22T00:00:00Z
+reason = "domutils, build tool only: deep documents overflow text extraction. Waiting on @crxjs/vite-plugin."
+
+[[IgnoredVulns]]
+id = "GHSA-pvqx-4ghw-x6gp"
+ignoreUntil = 2027-01-22T00:00:00Z
+reason = "domutils, build tool only: comparing deep nodes is slow. Waiting on @crxjs/vite-plugin."
+
+[[IgnoredVulns]]
+id = "GHSA-qx47-vpjg-465w"
+ignoreUntil = 2027-01-22T00:00:00Z
+reason = "domutils, build tool only: find() and findAll() are slow on deep documents. Waiting on @crxjs/vite-plugin."
+
+[[IgnoredVulns]]
+id = "GHSA-4x64-245j-54h4"
+ignoreUntil = 2027-01-22T00:00:00Z
+reason = "css-what, build tool only: raw CSS delimiters pass through selectors. Waiting on @crxjs/vite-plugin."
+
+[[IgnoredVulns]]
+id = "GHSA-2xp8-p559-r942"
+ignoreUntil = 2027-01-22T00:00:00Z
+reason = "css-what, build tool only (moderate). Waiting on @crxjs/vite-plugin."
+
+[[IgnoredVulns]]
+id = "GHSA-9j36-46c5-8qff"
+ignoreUntil = 2027-01-22T00:00:00Z
+reason = "css-what, build tool only: deep selectors overflow the call stack. Waiting on @crxjs/vite-plugin."
