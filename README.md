@@ -20,6 +20,14 @@ TL;DW works with Gemini only ([docs/DECISIONS.md](docs/DECISIONS.md)).
 - Summary activity, history and usage are stored locally.
 - No shared developer key, backend, accounts, analytics or telemetry.
 
+## Install in Chrome
+
+1. `git clone https://github.com/n8watkins/tl-dw.git`, then `cd tl-dw` (Node 20.19 or newer).
+2. `npm ci`
+3. `npx vite build`
+4. Open `chrome://extensions` and turn on **Developer mode**.
+5. Click **Load unpacked** and select the `dist/` folder.
+
 ## Bring your own Gemini key (about 2 minutes)
 
 1. Open [Google AI Studio API keys](https://aistudio.google.com/apikey) and sign in with your Google account.
