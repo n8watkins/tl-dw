@@ -34,6 +34,9 @@ npm test            # vitest unit tests, always in UTC
 npm run test:e2e    # builds dist-e2e/ and runs the Playwright tests against the built extension
 ```
 
+CI runs these and more on every pull request (the required `verify` check).
+A push to `master` runs it again without the browser tests and the dependency audits.
+
 The unit tests cover the helpers in `src/lib/`.
 The Playwright tests load the built extension in Chromium and drive the popup, the options page and the on-page panel against local YouTube, Gemini and chat-site stand-ins, so they need no network and no key.
 For changes to the on-page widget or the destination sites, also walk the relevant parts of [`docs/SMOKE_TEST.md`](docs/SMOKE_TEST.md) in a real browser.

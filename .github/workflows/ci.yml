@@ -2,9 +2,14 @@ name: Quality gate
 
 on:
   # Only master: a pull request's own run already covers its branch.
+  # A push runs the quick steps, to catch two pull requests that pass alone and
+  # break together. The browser tests and the dependency audits are skipped there:
+  # `verify` is required, so they passed on the pull request. "Run workflow" runs
+  # everything.
   push:
     branches: [master]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -35,9 +40,11 @@ jobs:
         run: npm test
 
       - name: Install Playwright Chromium
+        if: github.event_name != 'push'
         run: npx playwright install --with-deps chromium
 
       - name: Built-extension browser tests
+        if: github.event_name != 'push'
         run: npm run test:e2e
 
       - name: Production build
@@ -51,10 +58,12 @@ jobs:
 
       # Shipped (production) dependencies: any advisory fails the gate.
       - name: Audit production dependencies
+        if: github.event_name != 'push'
         run: npm audit --omit=dev
 
       # The whole tree, dev tooling included: high and critical advisories fail
       # the gate, unless osv-scanner.toml accepts one until a date that has not
       # passed. Moderate and low ones are reported but do not block.
       - name: Audit all dependencies
+        if: github.event_name != 'push'
         run: node scripts/audit-all.mjs
